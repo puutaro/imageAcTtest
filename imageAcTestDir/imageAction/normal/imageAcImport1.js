@@ -1,0 +1,33 @@
+
+
+|iVar=asyncRECT_TEST_SAVE_UNDER11
+	?func=icon.svg
+	?args=
+		type="rect"
+		&width=1000
+		&height=1000
+|iVar=restTestSaveUnder1
+	?await="asyncRECT_TEST_SAVE_UNDER11"
+	?onReturn=`#{asyncRECT_TEST_SAVE_UNDER11}`
+|iAcVar=asyncRECT_TEST_SAVE_UNDER1
+	?importPath=`${imageAcTestImageActionNormalDirPath}/imageAcImport2.js`
+	?replace=
+		RECT="#{restTestSaveUnder1}"
+// |iVar=runAsyncRECT_TEST_UNDER1
+// 	?func=icon.svg
+// 	?args=
+// 		type="rect"
+// 		&width=1000
+// 		&height=1000
+	// |iVar=asyncRECT_TEST_SAVE_UNDER1
+// 	?func=icon.svg
+// 	?args=
+// 		type="rect"
+// 		&width=1000
+// 		&height=1000
+|iVar=RECT_TEST_SAVE_UNDER1
+	?await="asyncRECT_TEST_SAVE_UNDER1"
+	?func=debug.reflect
+	?args=
+		type=`#{asyncRECT_TEST_SAVE_UNDER1}`
+|iReturn=`#{RECT_TEST_SAVE_UNDER1}`

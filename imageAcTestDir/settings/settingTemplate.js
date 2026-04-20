@@ -1,0 +1,216 @@
+
+---
+
+frame=
+	|sVar=SRC_FRAGMENT
+		?value=`web`
+	|sVar=SETTING_VALUE_LABEL_TAG
+		?value=`{{ SETTING_VALUE_LABEL_TAG }}`
+	|sVar=SETTING_VAL_NAME
+		?value=`{{ SETTING_VAL_NAME }}`
+	|sVar=EDIT_LABEL
+		?value=`{{ EDIT_LABEL }}`
+	|sVar=SETING_SELECT_LIST
+		?value=`{{ SETING_SELECT_LIST }}`
+	|sVar=LABEL_HORIZON_HEIGHT
+		?value=`40`
+	|sVar=VALUE_HORIZON_HEIGHT
+		?value=`40`
+	|sVar=BUTTOM_FONT_SIZE
+		?=value=`50`
+	|sVar=DEBUG_VALUE_BK_COLOR
+		?value="lightBlue"
+	|sVar=DEBUG_VALUE_FRAME_BK_COLOR
+		?value="lightGreen"
+	|sVar=VERTICAL_HEIGHT
+		?func=culc.int
+		?args=
+			formula=`(${LABEL_HORIZON_HEIGHT} + ${VALUE_HORIZON_HEIGHT})`
+	|sVar=ENABLE_BUTTON
+		?value=`{{ ENABLE_BUTTON:OFF }}`
+	|sVar=VALUE_END_POSITION
+		?sIf=`${ENABLE_BUTTON}`
+		?args=
+			baseRegex="^OFF$"
+			&matchType=equal
+		?onReturn=`|endToEnd=PARENT`
+		?onReturn=`|endToStart=plusButton`
+	|sVar=FRAME_ELEVATION
+		?sIf=`${ENABLE_BUTTON}`
+		?args=
+			baseRegex="^OFF$"
+			&matchType=equal
+		?onReturn=5
+		?onReturn=0
+	|sVar=VALUE_WEIGHT
+		?sIf=`${ENABLE_BUTTON}`
+		?args=
+			baseRegex="^OFF$"
+			&matchType=equal
+		?onReturn=1
+		?onReturn=1
+	|sVar=HORIZON_PADDING_VERTICAL_FOR_VALUE
+		?value=`7`
+	|tag={{ FRAME_TAG }}
+	|height=`100`
+	// |bkColor=`${GARDE_COLOR_STR}`
+	// |alpha=0.2
+	// "white"
+	|onSave=OFF
+	|onClick=`{{ ON_FRAME_CLICK }}`
+	|var=runSpeechModeSetup
+		?func=jsEdit.getSettingValue
+		?args=
+			settingValName=`${SETTING_VAL_NAME}`
+			&srcFragment=`${SRC_FRAGMENT}`
+		?func=jsDialog.list
+		?args=
+			fannelPath=`${FANNEL_PATH}`
+			&title=`Edit ${EDIT_LABEL}`
+			&listIconTsvCon=`${SETING_SELECT_LIST}`
+			&promptConfigMapCon=`
+				focusItemTitles=${it},
+				searchVisible=OFF,
+			`
+		?if=`!it`
+		?func=exitZero
+		?func=jsEdit.updateTextViewAndFannel_S
+		?args=
+			indexOrParentTagName="${EDIT_LIST_POSITION}"
+			&srcFragment=`${SRC_FRAGMENT}`
+			&tagName=`${SETTING_VAL_NAME}`
+			&updateText=`${it}`
+			&overrideTextMapCon=""
+			&textPropertyMapCon=``
+			&isSave="NO_QUOTE:false"
+	,
+
+---
+
+contents=
+	|tag=`${SETTING_VALUE_LABEL_TAG}`
+	|topToTop="PARENT"
+	|startToStart="PARENT"
+	|endToEnd="PARENT"
+	|bottomToTop=`${SETTING_VAL_NAME}`
+	|height=`${LABEL_HORIZON_HEIGHT}`
+	|horizontalWeight="1"
+	|text=
+		displayText=`${SRC_TITLE}`
+	|textProperty=
+		?width="MATCH"
+		?height="WRAP"
+		?gravity=start
+		?size=`${linearFrameTextSize}`
+		?strokeWidth=1
+		?strokeColor="darkGreen"
+		?color="white"
+		?alpha=`${frameTextAlpha}`
+		?style="bold"
+		?shadowRadius=2
+		?shadowColor="darkGreen"
+		?shadowX=2
+		?shadowY=2
+	,
+	|tag=`${SETTING_VAL_NAME}`
+	|topToBottom=`${SETTING_VALUE_LABEL_TAG}`
+	|startToStart="PARENT"
+	${VALUE_END_POSITION}
+	|bottomToBottom="PARENT"
+	// |bottomToTop="guideLine"
+	|height=`${VALUE_HORIZON_HEIGHT}`
+	|horizontalWeight=`9`
+	|layoutGravity=center
+	|text=
+		displayText=`${SRC_STR}`
+		?srcStr=`${SETTING_VALUE}`
+	|textProperty=
+		?width="MATCH"
+		?height="WRAP"
+		?gravity=start
+		?color="lightGreen"
+		?size=`${linearFrameValueTextSize}`
+		?strokeWidth=1
+		?strokeColor="whiteGreen"
+											//"lightGreen"
+		?alpha=`${frameTextAlpha}`
+		?style="bold"
+		?shadowRadius=2
+		?shadowColor="darkGreen"
+		?shadowX=2
+		?shadowY=2
+	,
+
+	|tag=`plusButton`
+	|enable=`${ENABLE_BUTTON}`
+	|topToBottom=`${SETTING_VALUE_LABEL_TAG}`
+	|startToEnd=`${SETTING_VAL_NAME}`
+	|endToStart=minusButton
+	|bottomToBottom="PARENT"
+	|horizontalWeight="3"
+	|height=`${VALUE_HORIZON_HEIGHT}`
+	|image=
+		paths="plus"
+	|imageProperty=
+		?height=`MATCH`
+		?width=`WRAP`
+	|onConsec=ON
+	|settingImport=
+		?importPath=`${settingAcTestIncDecrementPath}`
+		?replace=
+			&SRC_FRAGMENT=`${SRC_FRAGMENT}`
+			&DIFF_NUMBER=`{{ PLUS_NUMBER }}`
+			&THRESHOLD_CONDITION=`{{ PLUS_THRESHOLD_CONDITION }}`.impEND
+	,
+	|tag=`minusButton`
+	|enable=`${ENABLE_BUTTON}`
+	|topToBottom=`${SETTING_VALUE_LABEL_TAG}`
+	|startToEnd=plusButton
+	|endToStart=initButton
+	|bottomToBottom="PARENT"
+	|horizontalWeight="3"
+	|height=`${VALUE_HORIZON_HEIGHT}`
+	|image=
+		paths="minus"
+	|imageProperty=
+		?height=`MATCH`
+		?width=`WRAP`
+	|onConsec=ON
+	|settingImport=
+		?importPath=`${settingAcTestIncDecrementPath}`
+		?replace=
+			&SRC_FRAGMENT=${SRC_FRAGMENT}
+			&DIFF_NUMBER=`{{ MINUS_NUMBER }}`
+			&THRESHOLD_CONDITION=`{{ MINUS_THRESHOLD_CONDITION }}`.impEND
+	,
+	|tag=`initButton`
+	|enable=`${ENABLE_BUTTON}`
+	|topToBottom=`${SETTING_VALUE_LABEL_TAG}`
+	|startToEnd=minusButton
+	|endToEnd=PARENT
+	|bottomToBottom="PARENT"
+	|horizontalWeight="3"
+	|height=`${VALUE_HORIZON_HEIGHT}`
+	|image=
+		paths="launch"
+	|imageProperty=
+		?height=`MATCH`
+		?width=`WRAP`
+	|text=
+		displayText=`Init`
+	|textProperty=
+		?style="bold"
+		?size=`${BUTTOM_FONT_SIZE}`
+		?color="ao"
+	|onConsec=ON
+	|var=
+		?func=jsEdit.updateTextViewAndFannel_S
+		?args=
+			indexOrParentTagName="${EDIT_LIST_POSITION}"
+			&srcFragment=`${SRC_FRAGMENT}`
+			&tagName=`${SETTING_VAL_NAME}`
+			&updateText=`50`
+			&overrideTextMapCon=""
+			&textPropertyMapCon=``
+			&isSave="NO_QUOTE:false"
+	,

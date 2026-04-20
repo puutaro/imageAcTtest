@@ -1,0 +1,23 @@
+
+imageAction=
+	|iVar=asyncRectTestSave
+		?func=icon.svg
+		?args=
+			type="rect"
+			&width=1000
+			&height=1000
+	|iVar=asyncRECT_TEST_SAVE1
+		?onReturn=`#{asyncRectTestSave}`
+	|iVar=runAsyncRECT_TEST_SAVE
+		?await="asyncRECT_TEST_SAVE1"
+		?iIf=aaEaualJudge
+		?args=
+			&target="aa"
+			&matcher="=="
+			&value=aa
+			&glue="and"
+			?func=file.save
+			?args=
+				savePath="/storage/emulated/0/Documents/cmdclick/AppDir/default/iDebug/irect1.png"
+				&bitmapVarName=`#{asyncRECT_TEST_SAVE1}`
+		?iIfEnd=aaEaualJudge
